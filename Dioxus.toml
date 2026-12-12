@@ -1,0 +1,28 @@
+[application]
+name = "pokewish"
+default_platform = "desktop"
+asset_dir = "assets"
+
+[web.app]
+title = "PokéWish — Virtual Pokémon Binder & Wishlist Studio"
+
+[web.watcher]
+reload_html = true
+watch_path = ["src", "assets"]
+
+[web.resource]
+style = []
+script = []
+
+[web.resource.dev]
+style = []
+script = []
+
+[bundle]
+identifier = "app.pokewish.desktop"
+publisher = "PokéWish"
+icon = [
+    "assets/icons/pokewish.ico",
+    "assets/icons/icon-256.png",
+    "assets/icons/icon-512.png",
+]

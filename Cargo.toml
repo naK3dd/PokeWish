@@ -1,0 +1,54 @@
+[package]
+name = "pokewish"
+version = "2.0.0"
+edition = "2024"
+description = "PokéWish — Virtual Pokémon TCG Binder & Wishlist Studio built in Rust & Dioxus 0.7 with shadcn/Vercel styling"
+license = "MIT"
+
+[lib]
+name = "pokewish"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pokewish"
+path = "src/main.rs"
+
+[dependencies]
+dioxus = { version = "0.7.10", default-features = false, features = ["macro", "hooks", "signals", "html", "document", "asset", "launch"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+urlencoding = "2.1"
+futures-util = "0.3"
+uuid = { version = "1.11", features = ["v4", "js"] }
+chrono = { version = "0.4", features = ["serde", "clock"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tokio = { version = "1.43", features = ["time", "macros", "rt-multi-thread"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+webbrowser = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+gloo-timers = { version = "0.3", features = ["futures"] }
+chrono = { version = "0.4", features = ["serde", "clock", "wasmbind"] }
+
+[features]
+default = ["desktop"]
+web = ["dioxus/web"]
+desktop = ["dioxus/desktop"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.wasm-dev]
+inherits = "dev"
+opt-level = 1
+
+[profile.server-dev]
+inherits = "dev"
+
+[profile.android-dev]
+inherits = "dev"

@@ -1,0 +1,142 @@
+/*
+ * PokéWish — Motion Keyframes & Reduced Motion Guarantees
+ * GPU-only composited keyframes (transform, opacity, filter) tuned with
+ * Emil Kowalski easing curves.
+ */
+
+@keyframes pulse-skeleton {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spread-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pulse {
+  animation: pulse-skeleton 1.5s var(--ease-in-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .modal-backdrop,
+  .modal-panel,
+  .switcher-popover,
+  .lang-picker-popover,
+  .catalog-drawer,
+  .studio-toast,
+  .binder-shell {
+    animation-name: fade-in;
+    animation-duration: 160ms;
+    animation-timing-function: ease;
+  }
+
+  .btn,
+  .segmented-item,
+  .chip,
+  .tile-action-btn,
+  .page-action-btn,
+  .spread-pill,
+  .slot-empty,
+  .slot-empty-plus,
+  .slot-owned-toggle,
+  .slot-wrapper,
+  .slot-card-frame,
+  .slot-hover-actions,
+  .edge-turn-zone,
+  .overview-spread-card,
+  .chevron-icon,
+  .staging-chevron,
+  .progress-fill {
+    transition-property: opacity, color, background-color, border-color;
+    transition-duration: 160ms;
+    transition-timing-function: ease;
+  }
+
+  .btn:active:not(:disabled),
+  .segmented-item:active,
+  .chip:active,
+  .tile-action-btn:active,
+  .page-action-btn:active,
+  .spread-pill:active,
+  .slot-empty:active,
+  .slot-owned-toggle:active,
+  .slot-wrapper.is-drop-over,
+  .edge-turn-zone.is-over,
+  .overview-spread-card:hover,
+  .slot-hover-actions,
+  .slot-card-frame:hover .slot-hover-actions,
+  .slot-card-frame:focus-within .slot-hover-actions {
+    transform: none;
+  }
+}
